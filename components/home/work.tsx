@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projectImage, projects } from "@/lib/content";
 import { Split } from "@/components/ui/split";
+import { WorkWash } from "./work-wash";
 import s from "./work.module.css";
 
 export function Work() {
@@ -15,17 +16,30 @@ export function Work() {
           </span>
         </div>
 
-        <ul className={s.grid}>
+        <ul className={s.grid} data-wash-grid>
           {projects.map((p, i) => (
-            <li key={p.slug} className={s.card} data-rv="up" style={{ "--rd": `${(i % 2) * 110}ms` } as React.CSSProperties}>
-              <Link href={`/work/${p.slug}`} className={s.media} data-cursor="View" aria-label={`${p.name} case study`}>
-                <Image
-                  src={projectImage(p.slug)}
-                  alt={`${p.name} storefront`}
-                  fill
-                  sizes="(max-width: 760px) 92vw, 600px"
-                  className={s.img}
-                />
+            <li key={p.slug} className={s.card} data-wash={p.wash} data-rv="up" style={{ "--rd": `${(i % 2) * 110}ms` } as React.CSSProperties}>
+              <Link
+                href={`/work/${p.slug}`}
+                className={s.media}
+                data-cursor="View"
+                aria-label={`${p.name} case study`}
+                style={{ "--tint": p.wash ?? "var(--pine-deep)" } as React.CSSProperties}
+              >
+                <span className={s.browser} aria-hidden="true">
+                  <span className={s.chrome}>
+                    <i />
+                    <i />
+                    <i />
+                    <span className={s.urlbar}>{p.url ? new URL(p.url).host.replace(/^www\./, "") : p.name}</span>
+                  </span>
+                  <span className={s.screen}>
+                    <Image src={projectImage(p.slug)} alt="" fill sizes="(max-width: 760px) 80vw, 520px" className={s.img} />
+                  </span>
+                </span>
+                <span className={s.phone} aria-hidden="true">
+                  <Image src={projectImage(p.slug, "mobile")} alt="" fill sizes="(max-width: 760px) 22vw, 140px" className={s.img} />
+                </span>
                 <span className={s.hover} aria-hidden="true">
                   <span className="eyebrow">{p.category}</span>
                   <span className={s.view}>View case study</span>
@@ -65,6 +79,7 @@ export function Work() {
           ))}
         </ul>
       </div>
+      <WorkWash />
     </section>
   );
 }

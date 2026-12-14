@@ -7,31 +7,132 @@
   display: grid;
   gap: 20px;
   align-content: start;
+  transition:
+    filter 0.6s var(--ease-out),
+    opacity 0.6s var(--ease-out);
 }
+/* While one card is hovered, the rest step back. */
+@media (hover: hover) and (pointer: fine) {
+  .grid:has(.card:hover) .card:not(:hover) {
+    filter: blur(7px);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+/* Designed thumbnail: the live store in a browser frame and a phone, on the brand's colour. */
 .media {
   position: relative;
   display: block;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--canvas-2);
   isolation: isolate;
-  box-shadow: 0 1px 0 rgba(31, 32, 28, 0.04);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--tint) 55%, white 45%), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--tint) 80%, black 20%), transparent 70%),
+    var(--tint);
+}
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 6px);
+  mix-blend-mode: overlay;
+}
+.browser {
+  position: absolute;
+  left: 7%;
+  top: 9%;
+  width: 80%;
+  bottom: -6%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  transition: transform 0.9s var(--ease-out);
+}
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  height: 22px;
+  padding: 0 10px;
+  background: #f1efe9;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.chrome i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d9d4c8;
+}
+.urlbar {
+  flex: 0 1 46%;
+  margin: 0 auto;
+  height: 13px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 8.5px;
+  line-height: 13px;
+  text-align: center;
+  color: rgba(31, 32, 28, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.screen {
+  position: relative;
+  flex: 1;
+}
+.phone {
+  position: absolute;
+  z-index: 2;
+  right: 5%;
+  bottom: 7%;
+  width: 22%;
+  aspect-ratio: 9 / 19;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+  border: 4px solid #141414;
+  box-shadow:
+    0 24px 40px -14px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform 0.9s var(--ease-out);
 }
 .img {
   object-fit: cover;
   object-position: top center;
-  transition:
-    scale 0.9s var(--ease-out),
-    filter 0.9s var(--ease-out);
 }
-.media:hover .img,
-.media:focus-visible .img {
-  scale: 1.05;
-  filter: brightness(0.82);
+.media:hover .browser,
+.media:focus-visible .browser {
+  transform: translateY(-8px) rotate(-0.6deg);
+}
+.media:hover .phone,
+.media:focus-visible .phone {
+  transform: translateY(-16px) rotate(2.5deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .browser,
+  .phone {
+    transition: none;
+  }
 }
 .hover {
   position: absolute;
+  z-index: 4;
   inset: auto 18px 18px 18px;
   display: flex;
   align-items: center;
@@ -88,7 +189,7 @@
   transition: color 0.3s;
 }
 .live:hover {
-  color: var(--pine);
+  color: var(--accent);
 }
 .live svg {
   transition: transform 0.4s var(--ease-out);

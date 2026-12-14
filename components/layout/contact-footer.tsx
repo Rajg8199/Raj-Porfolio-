@@ -4,6 +4,7 @@ import { Split } from "@/components/ui/split";
 import { OpenFormBtn } from "@/components/contact/open-form";
 import { Clock } from "@/components/ui/clock";
 import { CopyEmail, BackToTop } from "./footer-actions";
+import { FooterScene, LineMark } from "./footer-scene";
 import s from "./contact-footer.module.css";
 
 export function ContactFooter() {
@@ -11,13 +12,14 @@ export function ContactFooter() {
     site.socials.linkedin && { label: "LinkedIn", href: site.socials.linkedin },
     site.socials.github && { label: "GitHub", href: site.socials.github },
     { label: "Email", href: `mailto:${site.email}` },
+    { label: `Call ${site.phone}`, href: site.phoneHref },
   ].filter(Boolean) as { label: string; href: string }[];
 
   return (
     <footer className={s.outer} id="contact" data-tone="canvas">
       <div className={s.panel}>
+        <FooterScene className={s.scene} />
         <span className="grain" aria-hidden="true" />
-        <div className={s.lines} aria-hidden="true" />
 
         <div className={s.top}>
           <Split as="h2" className={s.title} lines={["Ready to build a store", "that actually sells?"]} />
@@ -25,7 +27,7 @@ export function ContactFooter() {
             Whether it&apos;s a new Shopify build, a product page that needs to work harder or a store that needs to be faster, I&apos;d love to hear about it.
           </p>
           <div className={s.cta} data-rv="up" style={{ "--rd": "250ms" } as React.CSSProperties}>
-            <OpenFormBtn variant="light">Let&apos;s work together</OpenFormBtn>
+            <OpenFormBtn>Let&apos;s work together</OpenFormBtn>
             <span className={s.or}>or email</span>
             <a className={s.mail} href={`mailto:${site.email}`}>
               {site.email}
@@ -62,9 +64,7 @@ export function ContactFooter() {
           </div>
         </div>
 
-        <p className={s.word} aria-hidden="true">
-          {site.name}
-        </p>
+        <LineMark className={s.mark} />
 
         <div className={s.bottom}>
           <span className={s.loc}>

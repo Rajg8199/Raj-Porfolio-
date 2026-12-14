@@ -10,14 +10,18 @@ export const site = {
   role: "Shopify Developer",
   roleLong: "Shopify Frontend Developer & E-commerce Specialist",
   email: "rajg8199@gmail.com",
+  phone: "+91 7256808114",
+  phoneHref: "tel:+917256808114",
   location: "India",
   locationLong: "Raxaul, Bihar, India",
   timezone: "Asia/Kolkata",
   tzLabel: "IST",
   available: true,
   availability: "Available for new projects",
-  url: "https://raj-portfolio-v2-ten.vercel.app", // TODO(raj): swap for your custom domain
+  url: "https://rajgupta8199.vercel.app", // swap for a custom domain if you buy one
   portrait: "/raj-portrait.jpg",
+  /** Paste the code from Google Search Console's "HTML tag" method to verify the site. */
+  googleVerification: "", // TODO(raj): e.g. "abc123..." from <meta name="google-site-verification" content="abc123...">
   socials: {
     linkedin: "", // TODO(raj): paste your LinkedIn profile URL; the link stays hidden until set
     github: "https://github.com/Rajg8199",
@@ -107,11 +111,14 @@ export type Project = {
   /** Where the figures come from and what they don't show. Shown under the results. */
   resultsNote?: string;
   tone: "canvas" | "pine" | "sage" | "slate";
+  /** Page colour while this project's card is hovered. Dark enough for cream text. */
+  wash?: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "colorland-toys",
+    wash: "#1d4a86",
     name: "Colorland Toys",
     url: "https://colorlandtoys.com/",
     category: "Toys · UAE",
@@ -145,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     slug: "thrillerrr",
+    wash: "#7c1d3a",
     name: "Thrillerrr",
     url: "https://www.thrillerrr.in/",
     category: "Intimate wellness · India",
@@ -176,6 +184,7 @@ export const projects: Project[] = [
   },
   {
     slug: "uwears",
+    wash: "#1c4a58",
     name: "Uwears",
     url: "https://www.uwears.store/",
     category: "Uniforms & workwear",
@@ -209,6 +218,7 @@ export const projects: Project[] = [
   },
   {
     slug: "okhai",
+    wash: "#8a4a1f",
     name: "Okhai",
     url: "https://okhai.org/",
     category: "Handcrafted apparel · India",
@@ -234,6 +244,7 @@ export const projects: Project[] = [
   },
   {
     slug: "haura",
+    wash: "#a8492a",
     name: "Haura",
     url: "https://haura.com/",
     category: "Supplements · Switzerland",
@@ -257,6 +268,7 @@ export const projects: Project[] = [
   },
   {
     slug: "naughty-rituals",
+    wash: "#5e2333",
     name: "Naughty Rituals",
     url: "https://naughtyrituals.com/",
     category: "Lingerie · India",
@@ -281,6 +293,7 @@ export const projects: Project[] = [
   },
   {
     slug: "laurel-and-stich",
+    wash: "#5b4632",
     name: "Laurel & Stich",
     url: "https://laurelandstich.com/",
     category: "Womenswear · India",
@@ -305,6 +318,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rcasa",
+    wash: "#6a1d1d",
     name: "RCasa",
     url: "https://www.r-casa.in/",
     category: "Home decor · India",
@@ -327,6 +341,7 @@ export const projects: Project[] = [
   },
   {
     slug: "anything-vegan",
+    wash: "#2c5a37",
     name: "Anything Vegan",
     url: "https://anythingvegan.ae/",
     category: "Pet food · UAE",
@@ -349,6 +364,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mimamsaa",
+    wash: "#3b3833",
     name: "Mimamsaa",
     url: "https://mimamsaa.com/",
     category: "Occasion wear · India",
@@ -371,6 +387,7 @@ export const projects: Project[] = [
   },
   {
     slug: "goodeats-nutrition",
+    wash: "#1d4a32",
     name: "GoodEats Nutrition",
     url: "https://www.goodeatsnutrition.com/",
     category: "Nutrition · UAE",
@@ -390,6 +407,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tassel-tales",
+    wash: "#72194a",
     name: "Tassel Tales",
     url: "https://tasseltales.in/",
     category: "Kids' ethnic wear · India",
@@ -408,6 +426,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ommi",
+    wash: "#46632a",
     name: "OMMI",
     url: "https://tryommi.com/",
     category: "Kids' nutrition · USA",
@@ -524,31 +543,78 @@ export type Testimonial = {
   placeholder?: boolean;
 };
 
-// TODO(raj): replace with real, attributable client feedback you have permission to publish.
-export const testimonials: Testimonial[] = [
+// TODO(raj): add real, attributable client quotes you have permission to publish.
+// While this list is empty, the section shows the measured results below instead.
+export const testimonials: Testimonial[] = [];
+
+/** Measured results, shown in the testimonials slot until real quotes exist. */
+export type Proof = {
+  figure: string;
+  title: string;
+  body: string;
+  note?: string;
+  slug: string;
+};
+
+export const proof: Proof[] = [
   {
-    headline: "Client headline goes here.",
-    quote:
-      "Replace this card with a real quote from a client you've worked with. Keep it word for word and get their permission to publish it.",
-    name: "Client name",
-    role: "Role, Company",
-    placeholder: true,
+    figure: "+72%",
+    title: "Google organic revenue",
+    body: "AED 38.6k to 66.5k, with organic orders up from 127 to 156, after a homepage, product page and cart rebuild and SEO across 1,000 products.",
+    note: "25 Sep – 24 Oct vs 25 Oct – 25 Nov 2026",
+    slug: "colorland-toys",
   },
   {
-    headline: "A second verified quote.",
-    quote:
-      "Placeholder text. Edit lib/content.ts: set the headline, the quote, the client's name and role, then remove the placeholder flag.",
-    name: "Client name",
-    role: "Role, Company",
-    placeholder: true,
+    figure: "60.2 → 6.4 MB",
+    title: "Mobile product page weight",
+    body: "Largest Contentful Paint down from 13.7 s to 8.5 s and layout shift from 0.3 to 0.02, alongside 43 delivered pieces of work.",
+    note: "Mobile product page, before and after",
+    slug: "thrillerrr",
   },
   {
-    headline: "A third client's words.",
-    quote:
-      "Placeholder text. Short, specific quotes about how you worked together read better than long general praise.",
-    name: "Client name",
-    role: "Role, Company",
-    placeholder: true,
+    figure: "68",
+    title: "Orders from ChatGPT this year",
+    body: "AED 19,167 from 11,127 ChatGPT sessions on a store where I wrote a custom llms.txt and cleaned up the schema. Monthly ChatGPT orders went from 10 to 19.",
+    note: "Year to date, to 25 Nov 2026",
+    slug: "colorland-toys",
+  },
+  {
+    figure: "576 / 576",
+    title: "URLs with valid schema",
+    body: "All 388 products and 92 collections optimised and 2,791 image alt texts written, plus a homepage, collection and product page redesign.",
+    slug: "uwears",
+  },
+  {
+    figure: "158 / 158",
+    title: "URLs clean for SEO and AI search",
+    body: "Alongside a product page rebuild, womenswear and winter launches, a Christmas theme and a wishlist.",
+    slug: "laurel-and-stich",
+  },
+];
+
+/* ------------------------------ FAQ ------------------------------ */
+
+/** Plain answers for search and AI assistants. Shown on the contact page and marked up as FAQPage. */
+export const faq = [
+  {
+    q: "Who is Raj Gupta?",
+    a: "Raj Gupta is a Shopify developer based in India (Raxaul, Bihar) who builds custom Shopify storefronts, product pages, conversion improvements and technical SEO for D2C brands in India, the UAE and beyond.",
+  },
+  {
+    q: "What does Raj Gupta do as a Shopify developer?",
+    a: "Custom Shopify theme development in Liquid, reusable sections, product page (PDP) builds, cart and offer systems, storefront speed work, technical SEO and AI-search (AIO) work such as llms.txt and structured data.",
+  },
+  {
+    q: "Which Shopify stores has Raj Gupta worked on?",
+    a: "Colorland Toys, Thrillerrr, Uwears, Okhai, Haura, Naughty Rituals, Laurel & Stich, RCasa, Anything Vegan, Mimamsaa, GoodEats Nutrition, Tassel Tales and OMMI, among others.",
+  },
+  {
+    q: "How do I contact Raj Gupta?",
+    a: "Call +91 7256808114, email rajg8199@gmail.com, or use the project form on this site.",
+  },
+  {
+    q: "Does Raj Gupta work with clients outside India?",
+    a: "Yes. He works remotely from India (IST) and has built stores for brands in the UAE, Switzerland and the USA.",
   },
 ];
 

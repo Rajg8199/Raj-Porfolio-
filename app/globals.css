@@ -56,6 +56,14 @@ html[data-tone="sage"] {
 html[data-tone="cream"] {
   --bg: var(--cream);
 }
+/* Project hover wash (Selected work): set by WorkWash, wins over the section tone. */
+html[data-wash] {
+  --bg: var(--wash);
+  --fg: var(--cream);
+  --fg-soft: rgba(246, 240, 225, 0.72);
+  --line: rgba(246, 240, 225, 0.28);
+  --accent: var(--cream);
+}
 
 /* ==========================================================================
    Base

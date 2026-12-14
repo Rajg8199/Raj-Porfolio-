@@ -154,6 +154,7 @@ export function Nav() {
               transition={{ delay: 0.55 }}
             >
               <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={site.phoneHref}>{site.phone}</a>
               <span className={s.menuMeta}>
                 <span className={s.dot} aria-hidden="true" /> {site.location} · <Clock />
               </span>
