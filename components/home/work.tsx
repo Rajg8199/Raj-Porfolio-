@@ -1,0 +1,65 @@
+import Image from "next/image";
+import Link from "next/link";
+import { projectImage, projects } from "@/lib/content";
+import { Split } from "@/components/ui/split";
+import s from "./work.module.css";
+
+export function Work() {
+  return (
+    <section className="sec" id="work" data-tone="canvas" aria-labelledby="work-h">
+      <div className="wrap">
+        <div className="sec-head">
+          <Split as="h2" id="work-h" className="h2" lines={["Selected work"]} />
+          <span className="count" data-rv="fade">
+            ({String(projects.length).padStart(2, "0")})
+          </span>
+        </div>
+
+        <ul className={s.grid}>
+          {projects.map((p, i) => (
+            <li key={p.slug} className={s.card} data-rv="up" style={{ "--rd": `${(i % 2) * 110}ms` } as React.CSSProperties}>
+              <Link href={`/work/${p.slug}`} className={s.media} data-cursor="View" aria-label={`${p.name} case study`}>
+                <Image
+                  src={projectImage(p.slug)}
+                  alt={`${p.name} storefront`}
+                  fill
+                  sizes="(max-width: 760px) 92vw, 600px"
+                  className={s.img}
+                />
+                <span className={s.hover} aria-hidden="true">
+                  <span className="eyebrow">{p.category}</span>
+                  <span className={s.view}>View case study</span>
+                </span>
+              </Link>
+              <div className={s.body}>
+                <div className={s.top}>
+                  <h3 className="h3">
+                    <Link href={`/work/${p.slug}`} className={s.title}>
+                      {p.name}
+                    </Link>
+                  </h3>
+                  {p.url && (
+                    <a className={s.live} href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.name} (opens in a new tab)`}>
+                      Live site
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                        <path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                      </svg>
+                    </a>
+                  )}
+                </div>
+                <p className={s.sum}>{p.summary}</p>
+                <ul className="chips">
+                  {p.tags.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,48 @@
+.brands {
+  padding-block: clamp(24px, 4vw, 56px) clamp(40px, 6vw, 72px);
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+.viewport {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  height: clamp(84px, 8vw, 112px);
+  padding-inline: clamp(28px, 3.4vw, 52px);
+  border-right: 1px solid var(--line);
+}
+.name {
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0.72;
+  transition: opacity 0.3s, transform 0.5s var(--ease-out);
+}
+.cell:hover .name {
+  opacity: 1;
+  transform: scale(1.06);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
