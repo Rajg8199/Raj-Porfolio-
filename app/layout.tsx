@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk, Instrument_Sans, Krona_One } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/content";
 import { Nav } from "@/components/layout/nav";
@@ -9,9 +9,10 @@ import { Intro, introScript } from "@/components/motion/intro";
 import { Cursor } from "@/components/motion/cursor";
 import { FormDialog } from "@/components/contact/form-dialog";
 
-const display = Familjen_Grotesk({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
-const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"], display: "swap" });
-const label = Krona_One({ variable: "--font-label", subsets: ["latin"], weight: "400", display: "swap" });
+// Fonts are bundled (app/fonts, OFL licence) so builds never depend on fetching Google Fonts.
+const display = localFont({ src: "./fonts/familjen-grotesk.woff2", variable: "--font-display", weight: "400 700", display: "swap" });
+const body = localFont({ src: "./fonts/instrument-sans.woff2", variable: "--font-body", weight: "400 700", display: "swap" });
+const label = localFont({ src: "./fonts/krona-one.woff2", variable: "--font-label", weight: "400", display: "swap" });
 
 const title = `${site.name} – Shopify Developer in India | Shopify Expert for D2C Brands`;
 const description =
