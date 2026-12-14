@@ -17,7 +17,7 @@ export const site = {
   available: true,
   availability: "Available for new projects",
   url: "https://raj-portfolio-v2-ten.vercel.app", // TODO(raj): swap for your custom domain
-  portrait: "", // TODO(raj): add /public/raj-portrait.jpg and set "/raj-portrait.jpg"
+  portrait: "/raj-portrait.jpg",
   socials: {
     linkedin: "", // TODO(raj): paste your LinkedIn profile URL; the link stays hidden until set
     github: "https://github.com/Rajg8199",
@@ -58,6 +58,8 @@ export const about = {
 
 /** Brands from the projects below plus the client list on my résumé. */
 export const brands = [
+  "Colorland Toys",
+  "Okhai",
   "Uwears",
   "Haura",
   "Naughty Rituals",
@@ -66,6 +68,9 @@ export const brands = [
   "Thrillerrr",
   "Mimamsaa",
   "OMMI",
+  "RCasa",
+  "GoodEats Nutrition",
+  "Tassel Tales",
   "Nord",
   "Meraki Medicinal",
   "Rip Tie Hair",
@@ -75,6 +80,14 @@ export const brands = [
 ];
 
 /* ------------------------------ Projects ------------------------------ */
+
+export type Result = {
+  /** The figure, as measured. */
+  value: string;
+  label: string;
+  /** Before → after, or other context for the figure. */
+  note?: string;
+};
 
 export type Project = {
   slug: string;
@@ -89,33 +102,135 @@ export type Project = {
   contribution: string[];
   approach: string;
   outcome: string;
+  /** Measured figures only, as reported by the store's own analytics or audits. */
+  results?: Result[];
+  /** Where the figures come from and what they don't show. Shown under the results. */
+  resultsNote?: string;
   tone: "canvas" | "pine" | "sage" | "slate";
 };
 
 export const projects: Project[] = [
+  {
+    slug: "colorland-toys",
+    name: "Colorland Toys",
+    url: "https://colorlandtoys.com/",
+    category: "Toys · UAE",
+    summary: "A UAE toy store, rebuilt for conversion and found by Google and ChatGPT.",
+    tags: ["Product page & CRO", "Arabic", "SEO & AI search"],
+    overview:
+      "Colorland Toys is a UAE toy retailer with a large catalogue: around a thousand products across hundreds of collections, sold in English and Arabic.",
+    challenge:
+      "The store needed a stronger homepage, product page and cart, Arabic translations that read properly, and search groundwork across a catalogue too big to fix by hand, for Google and for AI assistants like ChatGPT.",
+    contribution: [
+      "Homepage redesign",
+      "Product page migration and CRO",
+      "Cart drawer redesign",
+      "Arabic translations",
+      "SEO for 1,000 products and 572 collections",
+      "AI search (AIO): a custom llms.txt and schema clean-up",
+    ],
+    approach:
+      "Conversion work on the homepage, product page and cart ran alongside catalogue-wide SEO, so the extra search traffic landed on pages built to sell.",
+    outcome:
+      "Google organic orders and revenue both rose in the month after the work, and so did orders referred by ChatGPT.",
+    results: [
+      { value: "+72%", label: "Google organic revenue", note: "AED 38.6k → 66.5k" },
+      { value: "+23%", label: "Google organic orders", note: "127 → 156" },
+      { value: "10 → 19", label: "Orders referred by ChatGPT", note: "Same comparison" },
+      { value: "68", label: "ChatGPT orders this year", note: "AED 19,167 · 11,127 sessions" },
+    ],
+    resultsNote:
+      "Store analytics, comparing 25 Sep – 24 Oct with 25 Oct – 25 Nov 2026. The year-to-date ChatGPT figures run to the end of that period.",
+    tone: "canvas",
+  },
+  {
+    slug: "thrillerrr",
+    name: "Thrillerrr",
+    url: "https://www.thrillerrr.in/",
+    category: "Intimate wellness · India",
+    summary: "A playful, discreet intimate-wellness brand for India.",
+    tags: ["Speed", "Offers & upsells", "Landing pages"],
+    overview:
+      "Thrillerrr is an Indian intimate-wellness brand with a bold, playful identity and a busy promotions calendar.",
+    challenge:
+      "Frequent offers had to launch quickly and cleanly while the mobile product page, weighed down by heavy media and apps, became fast and stable enough to shop on.",
+    contribution: [
+      "43 delivered items across the store",
+      "Brand landing page and a landing-page migration",
+      "Cart upsells and tiered offers",
+      "Product page delivery and trust blocks",
+      "About Us page",
+      "29 SEO blog posts",
+    ],
+    approach:
+      "Offers were built as configurable sections so the team could schedule campaigns themselves; the product page was slimmed by cutting what it loaded, not what it showed.",
+    outcome:
+      "The mobile product page now loads a tenth of the data it used to, paints its main content five seconds sooner and no longer jumps around as it loads.",
+    results: [
+      { value: "60.2 → 6.4 MB", label: "Mobile product page weight" },
+      { value: "13.7 → 8.5 s", label: "Largest Contentful Paint" },
+      { value: "0.3 → 0.02", label: "Cumulative Layout Shift" },
+    ],
+    resultsNote: "Mobile product page, measured before and after the speed work.",
+    tone: "sage",
+  },
   {
     slug: "uwears",
     name: "Uwears",
     url: "https://www.uwears.store/",
     category: "Uniforms & workwear",
     summary: "Scrubs, chef coats and work uniforms for teams across India.",
-    tags: ["Shopify development", "Technical SEO", "Structured data"],
+    tags: ["Redesign", "Technical SEO", "Structured data"],
     overview:
       "Uwears sells scrub suits, chef coats and work uniforms to hospitals, hotels and restaurants across India. The catalogue is broad, sizing matters, and much of the traffic arrives from search.",
     challenge:
-      "A large, multi-industry catalogue had to stay easy to browse while the store's technical SEO (article schema, AI-crawler guidance, footer contact details) needed to be correct without disturbing a live theme.",
+      "A large, multi-industry catalogue had to stay easy to browse and buy in bulk, while every product, collection and image needed complete, valid search data.",
     contribution: [
-      "Ongoing theme development on the live storefront",
-      "Fixed article structured data on blog posts",
-      "Added and corrected an llms.txt for AI crawlers",
-      "Reworked footer contact information",
-      "Monthly SEO reporting and blog publishing",
+      "Homepage, collection and product page redesign",
+      "Product page upsell block",
+      "Bulk-order discount",
+      "33 blog posts",
+      "llms.txt for AI crawlers",
+      "Full SEO coverage: products, collections, image alt text and schema",
     ],
     approach:
-      "Every change was backed up first and shipped to the live theme in small, reversible steps, validated against Google's structured-data tooling before and after.",
+      "Every change was backed up first and shipped in small, reversible steps, with structured data validated before and after.",
     outcome:
-      "Live and maintained. I haven't published performance figures for this project.",
+      "Every product, collection and URL on the store now carries complete SEO data and valid schema.",
+    results: [
+      { value: "388 / 388", label: "Products optimised" },
+      { value: "92 / 92", label: "Collections optimised" },
+      { value: "2,791", label: "Image alt texts written" },
+      { value: "576", label: "URLs with valid schema", note: "All of them" },
+    ],
+    resultsNote:
+      "It also showed #1 for “scrub suits online india” and “chef coat online india” in a manual Google check. That check is personalised, not Search Console data.",
     tone: "canvas",
+  },
+  {
+    slug: "okhai",
+    name: "Okhai",
+    url: "https://okhai.org/",
+    category: "Handcrafted apparel · India",
+    summary: "Handcrafted clothing made by artisan women across India.",
+    tags: ["Technical SEO", "Product data", "Collections"],
+    overview:
+      "Okhai sells handcrafted apparel made by artisan communities across India, with a large catalogue and regular sales events.",
+    challenge:
+      "Product and collection pages needed search-ready titles, descriptions and structure without changing how the store looks or sells.",
+    contribution: ["SEO on 250 products", "SEO on 50 collections"],
+    approach:
+      "SEO was applied page by page to the products and collections that matter most, leaving the storefront design untouched.",
+    outcome:
+      "The store had a strong autumn: October was its best month since March 2025. That is store-wide performance, not a result of the SEO work alone.",
+    results: [
+      { value: "250 + 50", label: "Products and collections optimised" },
+      { value: "₹2.35 Cr", label: "Store sales, Sep – Nov 2026", note: "4,777 orders · +16% on the previous 3 months" },
+      { value: "₹1.03 Cr", label: "October 2026 sales", note: "Best month since March 2025" },
+    ],
+    resultsNote:
+      "Sales figures are for the whole store. Google search sales also rose, but almost all of that came from the 3–8 Nov sale, so I don't present it as SEO growth.",
+    tone: "sage",
   },
   {
     slug: "haura",
@@ -138,7 +253,7 @@ export const projects: Project[] = [
     approach:
       "I archived the original page-builder output first, rebuilt it section by section in Liquid, and QA'd the new product page against the original before switching over.",
     outcome: "Live on haura.com. I haven't published performance figures for this project.",
-    tone: "sage",
+    tone: "canvas",
   },
   {
     slug: "naughty-rituals",
@@ -146,22 +261,23 @@ export const projects: Project[] = [
     url: "https://naughtyrituals.com/",
     category: "Lingerie · India",
     summary: "A lingerie label built on feeling confident in your own skin.",
-    tags: ["Product page", "Technical SEO", "Campaign banners"],
+    tags: ["Cart & offers", "Product page", "Content"],
     overview:
       "Naughty Rituals is an Indian lingerie brand with an editorial, romantic visual identity and a strong campaign calendar.",
     challenge:
-      "Campaign-heavy merchandising had to coexist with clean product pages and a sound technical SEO base: schema, sitelinks and a regular blog.",
+      "Campaign-heavy merchandising had to coexist with a cart that nudges shoppers to spend more, clean product pages and a regular content programme.",
     contribution: [
-      "Product page improvements",
-      "Campaign banner builds",
-      "Structured data fixes",
-      "Sitelink and SEO work, with monthly reporting",
-      "Blog publishing",
+      "Cart progress bar and auto-applied coupon",
+      "Best sellers in the cart",
+      "Our Story page",
+      "Collection banners",
+      "Product page update",
+      "26 blog posts",
     ],
     approach:
       "Campaign pieces were built as reusable sections so new drops could launch without new code each time.",
-    outcome: "Live on naughtyrituals.com. I haven't published performance figures for this project.",
-    tone: "canvas",
+    outcome: "Live on naughtyrituals.com. I haven't measured an uplift for this work yet.",
+    tone: "sage",
   },
   {
     slug: "laurel-and-stich",
@@ -169,20 +285,44 @@ export const projects: Project[] = [
     url: "https://laurelandstich.com/",
     category: "Womenswear · India",
     summary: "Considered womenswear, scarves and accessories with a quiet, heritage feel.",
-    tags: ["Product page", "Seasonal campaigns", "Technical SEO"],
+    tags: ["Product page", "Launches", "SEO & AI search"],
     overview:
       "Laurel & Stich sells womenswear, scarves and accessories with a heritage-inspired, editorial look.",
     challenge:
-      "Seasonal offers (such as the Christmas campaign) needed to feel native to an elegant brand, while product pages and policies stayed clear and trustworthy.",
+      "Seasonal launches and campaigns needed to feel native to an elegant brand, while product pages and search data stayed clean.",
     contribution: [
-      "Product page visual improvements",
-      "Christmas campaign build and offer presentation",
-      "Policy page updates",
-      "SEO work and monthly reporting",
+      "Product page rebuild",
+      "Womenswear and winter collection launches",
+      "Christmas theme",
+      "Wishlist",
+      "SEO and AI search work: 158 of 158 URLs clean",
     ],
     approach:
       "Every live change went through a theme backup first, with campaign styling held to the brand's typography and palette.",
-    outcome: "Live on laurelandstich.com. I haven't published performance figures for this project.",
+    outcome: "Live on laurelandstich.com, with every URL passing the SEO checks. I haven't measured a sales uplift yet.",
+    results: [{ value: "158 / 158", label: "URLs clean for SEO and AI search" }],
+    tone: "canvas",
+  },
+  {
+    slug: "rcasa",
+    name: "RCasa",
+    url: "https://www.r-casa.in/",
+    category: "Home decor · India",
+    summary: "Home decor, with a product page built to sell the whole set.",
+    tags: ["Product page", "Offers", "Technical SEO"],
+    overview: "RCasa is an Indian home-decor brand selling pieces that are often bought together.",
+    challenge:
+      "Shoppers needed help choosing colours and completing a set, and Delhi NCR customers needed to know they could get it the same day.",
+    contribution: [
+      "“Complete the set” on the product page",
+      "Colour swatches",
+      "Same-day delivery countdown for Delhi NCR",
+      "WEDDING15 offer",
+      "Collection SEO and llms.txt",
+    ],
+    approach:
+      "Each addition answers a buying question on the product page itself, so shoppers don't have to leave it to decide.",
+    outcome: "Live on r-casa.in. I haven't measured an uplift for this work yet.",
     tone: "sage",
   },
   {
@@ -191,64 +331,80 @@ export const projects: Project[] = [
     url: "https://anythingvegan.ae/",
     category: "Pet food · UAE",
     summary: "The UAE's plant-based pet food distributor.",
-    tags: ["Product page", "Stock management", "Content"],
+    tags: ["Product page", "Subscriptions", "Content"],
     overview:
       "Anything Vegan is a UAE distributor of AAFCO-approved, plant-based pet food, delivering across the Emirates.",
     challenge:
-      "Pet owners need reassurance before switching food. The product page had to answer those questions, and out-of-stock items had to stop costing sales.",
+      "Pet owners need reassurance before switching food, and regular buyers needed an easy way to subscribe.",
     contribution: [
-      "Product page revamp",
+      "Product page revamp with a subscription picker (in preview at last check)",
       "Out-of-stock handling across the catalogue",
       "Blog publishing",
     ],
     approach:
       "The product page work was checked against a full PDP checklist (gallery, variants, add to cart, trust content) before launch.",
-    outcome: "Live on anythingvegan.ae. I haven't published performance figures for this project.",
+    outcome:
+      "Live on anythingvegan.ae. It showed #1 for “vegan dog food uae” in a manual Google check, which is personalised, not Search Console data.",
     tone: "canvas",
-  },
-  {
-    slug: "thrillerrr",
-    name: "Thrillerrr",
-    url: "https://www.thrillerrr.in/",
-    category: "Intimate wellness · India",
-    summary: "A playful, discreet intimate-wellness brand for India.",
-    tags: ["Offers & banners", "Speed", "Product page trust"],
-    overview:
-      "Thrillerrr is an Indian intimate-wellness brand with a bold, playful identity and a busy promotions calendar.",
-    challenge:
-      "Frequent offers (Buy 1 Get 1, birthday and festive sales) had to launch quickly and cleanly, while the store stayed fast and the product pages reassured shoppers on discretion and delivery.",
-    contribution: [
-      "Buy 1 Get 1 and seasonal offer banners",
-      "Hourly sale timer section",
-      "Delivery and trust content on the product page",
-      "Storefront speed work",
-      "WhatsApp integration and an llms.txt for AI crawlers",
-      "Collection builds, price updates and catalogue clean-up",
-    ],
-    approach:
-      "Offers were built as configurable sections and timers so the team could schedule campaigns themselves, and each one was QA'd end to end through checkout.",
-    outcome: "Live on thrillerrr.in. I haven't published performance figures for this project.",
-    tone: "sage",
   },
   {
     slug: "mimamsaa",
     name: "Mimamsaa",
     url: "https://mimamsaa.com/",
-    category: "Fashion · India",
+    category: "Occasion wear · India",
     summary: "Thoughtful design and timeless style, rooted in Indian craft.",
-    tags: ["Technical SEO", "AI search", "Content"],
+    tags: ["Product launches", "SEO & AI search", "Catalogue"],
     overview:
-      "Mimamsaa is an Indian fashion label with a minimal, gallery-like storefront and craft-led campaigns.",
+      "Mimamsaa is an Indian occasion-wear label with a minimal, gallery-like storefront and craft-led collections.",
     challenge:
-      "A quiet, image-led storefront has little text for search engines and AI assistants to read. It needed structure without cluttering the design.",
+      "New collections had to launch cleanly on an image-led storefront that gives search engines and AI assistants little text to read.",
     contribution: [
-      "SEO work for search and AI answer engines",
-      "Structured content that leaves the minimal design untouched",
+      "Rumi Edit and PYRAS product launches",
+      "Phoolkari catalogue",
+      "llms.txt for AI crawlers",
+      "SEO and AI search work",
     ],
     approach:
       "Search context was added through metadata and structured data rather than visible copy, so the storefront stays visually unchanged.",
-    outcome: "Live on mimamsaa.com. I haven't published performance figures for this project.",
+    outcome: "Live on mimamsaa.com. I haven't measured an uplift for this work yet.",
+    tone: "sage",
+  },
+  {
+    slug: "goodeats-nutrition",
+    name: "GoodEats Nutrition",
+    url: "https://www.goodeatsnutrition.com/",
+    category: "Nutrition · UAE",
+    summary: "A UAE nutrition brand, audited end to end and tuned for search every week.",
+    tags: ["UX audit", "SEO & AI search", "Tracking"],
+    overview: "GoodEats Nutrition is a UAE health and nutrition brand selling teas and wellness products.",
+    challenge: "The brand wanted to know where the store was losing shoppers and search visibility, before deciding what to fix.",
+    contribution: [
+      "Full UI/UX, SEO and AI search audit (store scored 75/100)",
+      "Meta tracking check",
+      "Weekly SEO work",
+    ],
+    approach: "The audit scored the store against a fixed checklist, so fixes could be prioritised and re-checked week by week.",
+    outcome:
+      "It showed #1 for “lean tea uae” in a manual Google check, which is personalised, not Search Console data. I haven't measured a sales uplift.",
     tone: "canvas",
+  },
+  {
+    slug: "tassel-tales",
+    name: "Tassel Tales",
+    url: "https://tasseltales.in/",
+    category: "Kids' ethnic wear · India",
+    summary: "Ethnic wear for kids, given a clean technical SEO base.",
+    tags: ["SEO audit", "Metadata", "Schema"],
+    overview: "Tassel Tales sells ethnic wear for children in India.",
+    challenge: "The store's product metadata and technical SEO files needed a thorough clean-up.",
+    contribution: [
+      "SEO audit",
+      "70 product meta descriptions rewritten",
+      "robots.txt, llms.txt and schema fixes",
+    ],
+    approach: "Audit first, then fix the highest-impact pages, so every change maps back to a finding.",
+    outcome: "Live on tasseltales.in. I haven't measured an uplift for this work yet.",
+    tone: "sage",
   },
   {
     slug: "ommi",
@@ -269,7 +425,7 @@ export const projects: Project[] = [
     approach:
       "Built mobile-first with reusable sections so the page could grow from pre-launch into a full store.",
     outcome: "Live on tryommi.com. I haven't published performance figures for this project.",
-    tone: "sage",
+    tone: "canvas",
   },
 ];
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -41,11 +42,11 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           {p.category}
         </p>
         <Split as="h1" className={s.title} lines={[p.name]} step={70} delay={80} />
-        <p className={s.lead} data-rv="up" style={{ "--rd": "250ms" } as React.CSSProperties}>
+        <p className={s.lead} data-rv="up" style={{ "--rd": "250ms" } as CSSProperties}>
           {p.summary}
         </p>
 
-        <dl className={s.meta} data-rv="up" style={{ "--rd": "350ms" } as React.CSSProperties}>
+        <dl className={s.meta} data-rv="up" style={{ "--rd": "350ms" } as CSSProperties}>
           <div>
             <dt className="eyebrow">Role</dt>
             <dd>Shopify development</dd>
@@ -117,7 +118,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </div>
             <figcaption>Desktop, below the fold</figcaption>
           </figure>
-          <figure className={s.phone} data-rv="media" style={{ "--rd": "150ms" } as React.CSSProperties}>
+          <figure className={s.phone} data-rv="media" style={{ "--rd": "150ms" } as CSSProperties}>
             <div className={s.phoneImg}>
               <Image src={projectImage(p.slug, "mobile")} alt={`${p.name} homepage on mobile`} fill sizes="(max-width: 900px) 60vw, 320px" className={s.cover} />
             </div>
@@ -126,6 +127,28 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </div>
         <p className={`wrap ${s.note}`}>Screenshots of the live storefront, captured December 2026.</p>
       </section>
+
+      {p.results && p.results.length > 0 && (
+        <section className={`wrap ${s.results}`} data-tone="canvas" aria-labelledby="results-title">
+          <h2 id="results-title" className="eyebrow" data-rv="up">
+            Results
+          </h2>
+          <ul className={s.resultGrid} style={{ "--n": Math.min(p.results.length, 4) } as CSSProperties}>
+            {p.results.map((r) => (
+              <li key={r.label} className={s.result} data-rv="up">
+                <span className={s.resultValue}>{r.value}</span>
+                <span className={s.resultLabel}>{r.label}</span>
+                {r.note && <span className={s.resultNote}>{r.note}</span>}
+              </li>
+            ))}
+          </ul>
+          {p.resultsNote && (
+            <p className={s.resultsSource} data-rv="up">
+              {p.resultsNote}
+            </p>
+          )}
+        </section>
+      )}
 
       <section className={`wrap ${s.outcome}`} data-tone="canvas">
         <div data-rv="up">

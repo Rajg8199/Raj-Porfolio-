@@ -102,6 +102,18 @@
   margin-bottom: 6px;
 }
 
+.stat {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.stat strong {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin-right: 4px;
+}
+
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: 1fr;

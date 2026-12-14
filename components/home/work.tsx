@@ -48,6 +48,11 @@ export function Work() {
                   )}
                 </div>
                 <p className={s.sum}>{p.summary}</p>
+                {p.results?.[0] && (
+                  <p className={s.stat}>
+                    <strong>{p.results[0].value}</strong> {p.results[0].label}
+                  </p>
+                )}
                 <ul className="chips">
                   {p.tags.map((t) => (
                     <li key={t} className="chip">
