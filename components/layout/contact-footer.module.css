@@ -1,0 +1,207 @@
+.outer {
+  padding: clamp(40px, 6vw, 96px) var(--inset) var(--inset);
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 72px) 40px;
+  padding: clamp(32px, 5vw, 72px) clamp(20px, 4.4vw, 64px) clamp(20px, 2.4vw, 32px);
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(180deg, #b4c0b0 0%, #c9d1c3 26%, #9aa797 46%, #3c4a40 72%, #1b221d 100%);
+  color: var(--cream);
+}
+/* Drawn misty forest, anchored to the bottom of the panel. */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.top {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  color: var(--ink);
+}
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+}
+.invite {
+  max-width: 34em;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: rgba(31, 32, 28, 0.72);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 6px;
+}
+.or {
+  font-size: 13px;
+  color: rgba(31, 32, 28, 0.6);
+}
+.mail {
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(31, 32, 28, 0.35);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s, border-color 0.2s;
+}
+.mail:hover {
+  color: var(--pine-deep);
+  border-color: var(--pine-deep);
+}
+.copy {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 32, 28, 0.3);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s;
+}
+.copy:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.cols {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-self: end;
+}
+.col {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.col :global(.eyebrow) {
+  color: rgba(246, 240, 225, 0.55);
+}
+.navList a {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.25;
+  transition: color 0.3s, transform 0.5s var(--ease-out);
+}
+.navList a:hover {
+  color: var(--ochre);
+  transform: translateX(8px);
+}
+.social {
+  display: grid;
+  gap: 10px;
+}
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+.social a:hover {
+  color: var(--ochre);
+}
+.social a svg {
+  transition: transform 0.4s var(--ease-out);
+}
+.social a:hover svg {
+  transform: translate(2px, -2px);
+}
+.mark {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  width: clamp(180px, 26vw, 380px);
+  height: auto;
+  color: rgba(246, 240, 225, 0.85);
+  margin-left: clamp(-24px, -1.5vw, 0px);
+}
+.bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(246, 240, 225, 0.18);
+  font-size: 13px;
+  color: rgba(246, 240, 225, 0.7);
+}
+.loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.time {
+  color: var(--cream);
+  font-weight: 600;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ochre);
+}
+.top2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 240, 225, 0.25);
+  color: var(--cream);
+  font-size: 13px;
+  transition: background-color 0.3s, color 0.3s;
+}
+.top2 svg {
+  transition: transform 0.5s var(--ease-out);
+}
+.top2:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+.top2:hover svg {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+  /* Taller panel on phones: the links sit on the fog, so they go dark. */
+  .cols {
+    color: var(--ink);
+  }
+  .col :global(.eyebrow) {
+    color: rgba(31, 32, 28, 0.6);
+  }
+  .cols {
+    grid-column: 1;
+  }
+  .mark {
+    grid-row: auto;
+    width: 46vw;
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 64px;
+  }
+}

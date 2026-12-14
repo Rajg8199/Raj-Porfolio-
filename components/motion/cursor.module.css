@@ -1,0 +1,28 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.45);
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-out);
+}
+.on {
+  transform: scale(1);
+}
