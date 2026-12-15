@@ -41,7 +41,7 @@ export function llmsText(full: boolean) {
   if (full) {
     lines.push("", "## Case study details", "");
     for (const p of projects) {
-      lines.push(`### ${p.name}`, "", `Store: ${p.url ?? "n/a"}`, `Category: ${p.category}`, "", p.overview, "", `Challenge: ${p.challenge}`, "", "Work:");
+      lines.push(`### ${p.name}`, "", `Store: ${p.url ?? "n/a"}`, `Category: ${p.category}`, "", p.overview, "", ...(p.challenge ? [`Challenge: ${p.challenge}`, ""] : []), "Work:");
       lines.push(...p.contribution.map((c) => `- ${c}`));
       lines.push("", `Outcome: ${p.outcome}`);
       if (p.results?.length) {

@@ -78,9 +78,11 @@ export const brands = [
   "Nord",
   "Meraki Medicinal",
   "Rip Tie Hair",
-  "Sticky Grippy",
-  "Norse Organics",
+  "StickyGrippy",
+  "THRIVE Cycling",
+  "Honey Cloudz",
   "The Lavish Goat",
+  "Norse Organics",
 ];
 
 /* ------------------------------ Projects ------------------------------ */
@@ -102,9 +104,10 @@ export type Project = {
   tags: string[];
   /** Case-study copy. Drafted from my own work folders; review before publishing. */
   overview: string;
-  challenge: string;
+  /** Optional: leave out until I can say something true and specific. */
+  challenge?: string;
   contribution: string[];
-  approach: string;
+  approach?: string;
   outcome: string;
   /** Measured figures only, as reported by the store's own analytics or audits. */
   results?: Result[];
@@ -446,6 +449,104 @@ export const projects: Project[] = [
     outcome: "Live on tryommi.com. I haven't published performance figures for this project.",
     tone: "canvas",
   },
+  {
+    slug: "sticky-grippy",
+    wash: "#1b2a5c",
+    name: "StickyGrippy",
+    url: "https://stickygrippy.com/",
+    category: "Phone accessories · USA",
+    summary: "A suction phone mount for filming hands-free, sold in more than 20 colours.",
+    tags: ["Shopify development"],
+    overview:
+      "StickyGrippy sells a thin silicone suction mount that sticks a phone to mirrors, glass and other smooth surfaces. I worked on the store at Inweave Studios, where I built reusable theme sections, integrated apps and fixed performance and mobile issues across more than 20 storefronts.",
+    contribution: ["Shopify storefront development at Inweave Studios"], // TODO(raj): list what you built here
+    outcome: "Live on stickygrippy.com.",
+    tone: "sage",
+  },
+  {
+    slug: "nord-fragrances",
+    wash: "#3d3a36",
+    name: "Nord",
+    url: "https://nordfragrances.com/",
+    category: "Fragrance · Europe",
+    summary: "Refillable solid perfume in a pocket-sized metal case.",
+    tags: ["Shopify development"],
+    overview:
+      "Nord makes alcohol-free solid perfume in a refillable metal case, designed in the Netherlands. I worked on the store at Inweave Studios, where I built reusable theme sections, integrated apps and fixed performance and mobile issues across more than 20 storefronts.",
+    contribution: ["Shopify storefront development at Inweave Studios"], // TODO(raj): list what you built here
+    outcome: "The brand has since moved to nordscents.com, where the original address now leads. The screenshots show that current site, which may differ from the version I worked on.",
+    tone: "canvas",
+  },
+  {
+    slug: "thrive-cycling",
+    wash: "#12306e",
+    name: "THRIVE Cycling",
+    url: "https://www.thrivecycling.io/",
+    category: "Sports tech · Cycling",
+    summary: "A smart ring, training app and supplements built for cyclists.",
+    tags: ["Shopify development"],
+    overview:
+      "THRIVE Cycling sells HELIOS, a smart ring for cyclists, alongside a training and nutrition app and personalised supplements. I worked on its Shopify storefront.",
+    contribution: ["Shopify storefront development"], // TODO(raj): list what you built here
+    outcome: "Live on thrivecycling.io.",
+    tone: "sage",
+  },
+  {
+    slug: "rip-tie-hair",
+    wash: "#46266b",
+    name: "Rip Tie Hair",
+    url: "https://www.riptiehair.com/",
+    category: "Hair accessories · USA",
+    summary: "Tangle-free, wrap-around hair ties, as seen on Shark Tank.",
+    tags: ["Shopify development"],
+    overview:
+      "Rip Tie makes waterproof, wrap-around hair ties for sport, swimming and sleep, and has appeared on Shark Tank. I worked on the store at Inweave Studios, where I built reusable theme sections, integrated apps and fixed performance and mobile issues across more than 20 storefronts.",
+    contribution: ["Shopify storefront development at Inweave Studios"], // TODO(raj): list what you built here
+    outcome: "Live on riptiehair.com.",
+    tone: "canvas",
+  },
+  {
+    slug: "meraki-medicinal",
+    wash: "#1f4a7a",
+    name: "Meraki Medicinal",
+    url: "https://www.merakimedicinal.com/",
+    category: "Supplements · USA",
+    summary: "A Las Vegas supplement brand best known for its Meraki Blu drops.",
+    tags: ["Shopify development"],
+    overview:
+      "Meraki Medicinal sells supplements made in the USA, as one-off orders and subscriptions, plus a line of branded apparel. I worked on the store at Inweave Studios, where I built reusable theme sections, integrated apps and fixed performance and mobile issues across more than 20 storefronts.",
+    contribution: ["Shopify storefront development at Inweave Studios"], // TODO(raj): list what you built here
+    outcome: "Live on merakimedicinal.com.",
+    tone: "sage",
+  },
+  {
+    slug: "the-lavish-goat",
+    wash: "#7a1f52",
+    name: "The Lavish Goat",
+    url: "https://thelavishgoat.com/",
+    category: "Bath & body · USA",
+    summary: "Handcrafted bath bombs, shower steamers and soaps.",
+    tags: ["Shopify development"],
+    overview:
+      "The Lavish Goat is a women-owned bath and body brand selling to shoppers directly, and to businesses through bulk, wholesale and private label. I worked on the store at Inweave Studios, where I built reusable theme sections, integrated apps and fixed performance and mobile issues across more than 20 storefronts.",
+    contribution: ["Shopify storefront development at Inweave Studios"], // TODO(raj): list what you built here
+    outcome: "Live on thelavishgoat.com.",
+    tone: "canvas",
+  },
+  {
+    slug: "honey-cloudz",
+    wash: "#1d5568",
+    name: "Honey Cloudz",
+    url: "https://www.honeycloudz.com/",
+    category: "Intimates · USA",
+    summary: "Lightweight breast forms and non-slip bra inserts, for after surgery or every day.",
+    tags: ["Shopify development"],
+    overview:
+      "Honey Cloudz designs lightweight breast forms and bra inserts with a patented non-slip grip, for women after breast surgery and for everyday wear. I worked on the store at Inweave Studios, where I built reusable theme sections, integrated apps and fixed performance and mobile issues across more than 20 storefronts.",
+    contribution: ["Shopify storefront development at Inweave Studios"], // TODO(raj): list what you built here
+    outcome: "Live on honeycloudz.com.",
+    tone: "sage",
+  },
 ];
 
 export const projectImage = (slug: string, shot: "desktop" | "desktop-2" | "mobile" = "desktop") =>
@@ -606,7 +707,7 @@ export const faq = [
   },
   {
     q: "Which Shopify stores has Raj Gupta worked on?",
-    a: "Colorland Toys, Thrillerrr, Uwears, Okhai, Haura, Naughty Rituals, Laurel & Stich, RCasa, Anything Vegan, Mimamsaa, GoodEats Nutrition, Tassel Tales and OMMI, among others.",
+    a: "Colorland Toys, Thrillerrr, Uwears, Okhai, Haura, Naughty Rituals, Laurel & Stich, RCasa, Anything Vegan, Mimamsaa, GoodEats Nutrition, Tassel Tales, OMMI, StickyGrippy, Nord, THRIVE Cycling, Rip Tie Hair, Meraki Medicinal, The Lavish Goat and Honey Cloudz, among others.",
   },
   {
     q: "How do I contact Raj Gupta?",

@@ -83,10 +83,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <h2 className="eyebrow">Overview</h2>
           <p className={s.big}>{p.overview}</p>
         </div>
-        <div className={s.block} data-rv="up">
-          <h2 className="eyebrow">The challenge</h2>
-          <p>{p.challenge}</p>
-        </div>
+        {p.challenge && (
+          <div className={s.block} data-rv="up">
+            <h2 className="eyebrow">The challenge</h2>
+            <p>{p.challenge}</p>
+          </div>
+        )}
         <div className={s.block} data-rv="up">
           <h2 className="eyebrow">My contribution</h2>
           <ul className={s.list}>
@@ -98,10 +100,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             ))}
           </ul>
         </div>
-        <div className={s.block} data-rv="up">
-          <h2 className="eyebrow">Development approach</h2>
-          <p>{p.approach}</p>
-        </div>
+        {p.approach && (
+          <div className={s.block} data-rv="up">
+            <h2 className="eyebrow">Development approach</h2>
+            <p>{p.approach}</p>
+          </div>
+        )}
       </section>
 
       <section className={`${s.shots}`} data-tone="sage" aria-label="Screenshots">
